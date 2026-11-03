@@ -212,7 +212,7 @@ export default function VigilanciaView({ data, onRouteChange }) {
             query={qDengue}
             queryId="arboviroses_anual"
           >
-            <DengueChart rows={qDengue?.rows || []} />
+            <DengueChart rows={qDengue?.rows || []} weeklyRows={qArbovirosesSemanais?.rows || []} />
           </ChartCard>
 
           <ChartCard

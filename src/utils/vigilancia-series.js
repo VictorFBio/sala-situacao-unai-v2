@@ -61,6 +61,28 @@ export function buildWeeklySeries(rows = [], agravo, year) {
   };
 }
 
+export function buildAnnualArbovirusSummary(annualRows = [], weeklyRows = [], agravo, year) {
+  const parsedYear = Number(year);
+  if (!agravo || !Number.isInteger(parsedYear)) return null;
+
+  const annualRow = (annualRows || []).find(
+    row => row.agravo === agravo && Number(row.ano) === parsedYear
+  );
+  if (!annualRow) return null;
+
+  const observedTotal = hasObservedValue(annualRow.soma_observada)
+    ? Number(annualRow.soma_observada)
+    : hasObservedValue(annualRow.valor)
+      ? Number(annualRow.valor)
+      : null;
+
+  return {
+    partial: annualRow.parcial === true,
+    observedTotal,
+    lastObservedWeek: buildWeeklySeries(weeklyRows, agravo, parsedYear).lastObservedWeek
+  };
+}
+
 export function buildWeeklySeriesNote(agravo, year, lastObservedWeek) {
   if (!agravo || year === null || year === undefined || year === '' || lastObservedWeek === null || lastObservedWeek === undefined) {
     return null;

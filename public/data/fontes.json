@@ -49,6 +49,32 @@
       ]
     },
     {
+      "id": "infodengue",
+      "dominio": "Epidemiologia",
+      "fonte": "InfoDengue — Fiocruz/FGV (notificações harmonizadas do SINAN)",
+      "sistema": "InfoDengue",
+      "url": "https://info.dengue.mat.br/services/api",
+      "status": "carregada",
+      "recortes_previstos": [
+        "notificações observadas de dengue, chikungunya e zika",
+        "série semanal municipal",
+        "geocódigo IBGE 3170404"
+      ]
+    },
+    {
+      "id": "sivep-gripe",
+      "dominio": "Epidemiologia",
+      "fonte": "SIVEP-Gripe — Síndrome Respiratória Aguda Grave (SRAG)",
+      "sistema": "SIVEP-Gripe",
+      "url": "https://dadosabertos.saude.gov.br/dataset/srag-2019-a-2026",
+      "status": "carregada",
+      "recortes_previstos": [
+        "notificações semanais por município de residência",
+        "semana epidemiológica derivada da data de início dos sintomas",
+        "óbitos registrados por evolução clínica"
+      ]
+    },
+    {
       "id": "sinan",
       "dominio": "Epidemiologia",
       "fonte": "SINAN — Sistema de Informação de Agravos de Notificação",

@@ -14,7 +14,7 @@ import {
 } from 'chart.js';
 import { Line, Bar, Doughnut, Pie } from 'react-chartjs-2';
 import { formatNumber, formatCurrency, formatCompetencia } from '../utils/data-loader';
-import { buildWeeklySeries, filterRowsByYear } from '../utils/vigilancia-series';
+import { buildAnnualArbovirusSummary, buildWeeklySeries, filterRowsByYear } from '../utils/vigilancia-series';
 import {
   classifyCoverage,
   COVERAGE_BANDS,
@@ -443,11 +443,37 @@ export function SimIdadeChart({ rows = [], year = null }) {
 /**
  * 6. Notificações de Dengue / Arboviroses (InfoDengue / SINAN)
  */
-export function DengueChart({ rows = [] }) {
+export function DengueChart({ rows = [], weeklyRows = [] }) {
   const [modo, setModo] = useState('dengue'); // 'dengue' | 'chikungunya' | 'todas'
 
   // Identificar anos únicos e ordenados
   const anosUnicos = [...new Set(rows.map(r => r.ano).filter(Boolean))].sort((a, b) => a - b);
+  const latestPartialYear = rows
+    .filter(row => row.parcial === true && Number.isInteger(Number(row.ano)))
+    .reduce((latest, row) => Math.max(latest, Number(row.ano)), null);
+  const partialNote = (agravo, label) => {
+    if (latestPartialYear === null) return null;
+    const summary = buildAnnualArbovirusSummary(rows, weeklyRows, agravo, latestPartialYear);
+    if (!summary?.partial) return null;
+    if (summary.lastObservedWeek === null) {
+      return `${label}: nenhuma observação disponível em ${latestPartialYear}.`;
+    }
+    const observedTotal = summary.observedTotal === null
+      ? ''
+      : ` (${formatNumber(summary.observedTotal)} notificações observadas)`;
+    return `${label}: ${latestPartialYear} parcial até SE${summary.lastObservedWeek}${observedTotal}.`;
+  };
+  const denguePartialNote = partialNote('dengue', 'Dengue');
+  const chikungunyaPartialNote = partialNote('chikungunya', 'Chikungunya');
+  const zikaPartialNote = partialNote('zika', 'Zika');
+  const denguePeak = rows
+    .filter(row => row.agravo === 'dengue' && row.parcial !== true)
+    .map(row => ({
+      year: Number(row.ano),
+      total: buildAnnualArbovirusSummary(rows, weeklyRows, 'dengue', row.ano)?.observedTotal
+    }))
+    .filter(item => Number.isInteger(item.year) && item.total !== null && item.total !== undefined)
+    .sort((a, b) => b.total - a.total)[0] || null;
   
   // Rótulos limpos para o eixo X (sem repetição de anos)
   const labels = anosUnicos.map(ano => {
@@ -564,12 +590,17 @@ export function DengueChart({ rows = [] }) {
             const anoIndex = ctx.dataIndex;
             const ano = anosUnicos[anoIndex];
             const datasetLabel = ctx.dataset.label || 'Casos';
-            const isParcial = rows.some(r => r.ano === ano && r.parcial);
-            if (ano === 2024 && datasetLabel.includes('Dengue')) {
-              return ` ${datasetLabel}: ${formatNumber(val)} (Pico Epidêmico Histórico)`;
+            const normalizedLabel = datasetLabel.toLowerCase();
+            const agravo = normalizedLabel.includes('chikungunya')
+              ? 'chikungunya'
+              : normalizedLabel.includes('zika') ? 'zika' : 'dengue';
+            const summary = buildAnnualArbovirusSummary(rows, weeklyRows, agravo, ano);
+            if (agravo === 'dengue' && ano === denguePeak?.year) {
+              return ` ${datasetLabel}: ${formatNumber(val)} (Maior total anual observado)`;
             }
-            if (isParcial) {
-              return ` ${datasetLabel}: ${formatNumber(val)} (Parcial${ano === 2026 ? ' até SE38' : ''})`;
+            if (summary?.partial) {
+              const cutoff = summary.lastObservedWeek === null ? '' : ` até SE${summary.lastObservedWeek}`;
+              return ` ${datasetLabel}: ${formatNumber(val)} (Parcial${cutoff})`;
             }
             return ` ${datasetLabel}: ${formatNumber(val)} notificações`;
           }
@@ -664,9 +695,12 @@ export function DengueChart({ rows = [] }) {
       </div>
 
       <div style={{ marginTop: '12px', padding: '10px 14px', background: 'var(--subtle)', border: '1px solid var(--border)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-        <strong>Nota epidemiológica:</strong> Em <strong>2024</strong>, Unaí vivenciou o maior pico epidêmico de dengue da série histórica com <strong>16.687 notificações</strong> registradas. Os dados de <strong>2026*</strong> são parciais acumulados até a Semana Epidemiológica 38 (2.006 casos notificados de dengue).
+        <strong>Nota epidemiológica:</strong>{denguePeak && <> Em <strong>{denguePeak.year}</strong>, Unaí registrou <strong>{formatNumber(denguePeak.total)}</strong> notificações de dengue, o maior total anual observado na série.</>}
+        {modo === 'dengue' && denguePartialNote && <span> {denguePartialNote}</span>}
+        {modo === 'chikungunya' && chikungunyaPartialNote && <span> {chikungunyaPartialNote}</span>}
+        {modo === 'todas' && [denguePartialNote, chikungunyaPartialNote, zikaPartialNote].filter(Boolean).map(note => <span key={note}> {note}</span>)}
         {modo === 'chikungunya' && (
-          <span> No modo Chikungunya, as notificações são exibidas em escala vertical dedicada, permitindo o acompanhamento detalhado dos picos observados em 2024 (26 casos) e 2025 (39 casos).</span>
+          <span> A escala dedicada permite comparar os totais anuais observados sem interferência da série de dengue.</span>
         )}
         {modo === 'todas' && (
           <span> No modo comparativo, Dengue utiliza o eixo esquerdo (escala de 0 a 18.000 casos), enquanto Chikungunya e Zika utilizam o eixo direito em destaque (escala dedicada de 0 a 45 notificações), permitindo a leitura e comparação simultânea de todas as arboviroses sem invisibilidade.</span>

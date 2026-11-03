@@ -161,7 +161,7 @@ test('13. Validação do gráfico de Dengue e Arboviroses (DengueChart e DengueD
 
   // Verificar ano parcial de 2026
   const row2026 = dengueRows.find(r => r.ano === 2026);
-  assert.strictEqual(row2026.soma_observada, 2006, 'Ano de 2026 deve ter soma_observada de 2.006');
+  assert.strictEqual(row2026.soma_observada, 2141, 'Ano de 2026 deve ter soma_observada de 2.141');
 
   // Validação do Eixo Duplo no modo 'Todas as Arboviroses'
   assert.match(dengueCode, /yAxisID:\s*'y'/, 'Dengue deve utilizar o eixo esquerdo (y)');
@@ -170,6 +170,10 @@ test('13. Validação do gráfico de Dengue e Arboviroses (DengueChart e DengueD
   assert.match(dengueCode, /type:\s*'line'[\s\S]*?Chikungunya/s, 'Chikungunya deve ser renderizada como linha destacada no modo comparativo');
   assert.match(dengueCode, /type:\s*'line'[\s\S]*?Zika/s, 'Zika deve ser renderizada como linha destacada no modo comparativo');
   assert.match(dengueCode, /suggestedMax:\s*45/, 'Eixo y1 deve ter escala adaptada de até 45 para garantir visibilidade');
+  assert.doesNotMatch(dengueCode, /SE38|2\.006|2,006/, 'DengueChart não deve manter anotações do corte anterior');
+
+  const arbovirosesMetadata = JSON.stringify(d.queries.arboviroses_anual.source.metricDefinitions);
+  assert.doesNotMatch(arbovirosesMetadata, /SE38|2\.006|2,006/, 'metadados anuais devem refletir o período atualizado');
 });
 
 test('14. Validação do foco cartográfico e busca no módulo Busca Saúde', () => {

@@ -2,7 +2,7 @@
   "id": "dashboard:5b0b1743-f735-41af-bb3f-e82c82cb5e14",
   "surface": "dashboard",
   "title": "Sala de Situação de Saúde · Unaí",
-  "generatedAt": "2026-10-05T17:05:25.863315-03:00",
+  "generatedAt": "2026-11-03T14:31:39Z",
   "status": "reviewed",
   "buildStatus": "complete",
   "filters": [],
@@ -14168,7 +14168,7 @@
         {
           "ano": 2026,
           "semana": 32,
-          "valor": 22,
+          "valor": 23,
           "parcial": true,
           "status": "observado",
           "agravo": "dengue"
@@ -14200,7 +14200,7 @@
         {
           "ano": 2026,
           "semana": 36,
-          "valor": 31,
+          "valor": 32,
           "parcial": true,
           "status": "observado",
           "agravo": "dengue"
@@ -14208,7 +14208,7 @@
         {
           "ano": 2026,
           "semana": 37,
-          "valor": 25,
+          "valor": 38,
           "parcial": true,
           "status": "observado",
           "agravo": "dengue"
@@ -14216,7 +14216,7 @@
         {
           "ano": 2026,
           "semana": 38,
-          "valor": 5,
+          "valor": 25,
           "parcial": true,
           "status": "observado",
           "agravo": "dengue"
@@ -14224,33 +14224,33 @@
         {
           "ano": 2026,
           "semana": 39,
-          "valor": null,
+          "valor": 21,
           "parcial": true,
-          "status": "sem_dado_na_fonte",
+          "status": "observado",
           "agravo": "dengue"
         },
         {
           "ano": 2026,
           "semana": 40,
-          "valor": null,
+          "valor": 35,
           "parcial": true,
-          "status": "sem_dado_na_fonte",
+          "status": "observado",
           "agravo": "dengue"
         },
         {
           "ano": 2026,
           "semana": 41,
-          "valor": null,
+          "valor": 28,
           "parcial": true,
-          "status": "sem_dado_na_fonte",
+          "status": "observado",
           "agravo": "dengue"
         },
         {
           "ano": 2026,
           "semana": 42,
-          "valor": null,
+          "valor": 16,
           "parcial": true,
-          "status": "sem_dado_na_fonte",
+          "status": "observado",
           "agravo": "dengue"
         },
         {
@@ -16720,7 +16720,7 @@
         {
           "ano": 2026,
           "semana": 38,
-          "valor": 0,
+          "valor": 1,
           "parcial": true,
           "status": "observado",
           "agravo": "chikungunya"
@@ -16728,33 +16728,33 @@
         {
           "ano": 2026,
           "semana": 39,
-          "valor": null,
+          "valor": 0,
           "parcial": true,
-          "status": "sem_dado_na_fonte",
+          "status": "observado",
           "agravo": "chikungunya"
         },
         {
           "ano": 2026,
           "semana": 40,
-          "valor": null,
+          "valor": 0,
           "parcial": true,
-          "status": "sem_dado_na_fonte",
+          "status": "observado",
           "agravo": "chikungunya"
         },
         {
           "ano": 2026,
           "semana": 41,
-          "valor": null,
+          "valor": 1,
           "parcial": true,
-          "status": "sem_dado_na_fonte",
+          "status": "observado",
           "agravo": "chikungunya"
         },
         {
           "ano": 2026,
           "semana": 42,
-          "valor": null,
+          "valor": 1,
           "parcial": true,
-          "status": "sem_dado_na_fonte",
+          "status": "observado",
           "agravo": "chikungunya"
         },
         {
@@ -19344,8 +19344,8 @@
       ],
       "source": {
         "label": "InfoDengue / Fiocruz-FGV, dados de notificação SINAN",
-        "executedAt": "2026-09-30T23:52:00+00:00",
-        "period": "2021–2025 e 2026 parcial até SE38; zika somente até SE07/2024",
+        "executedAt": "2026-11-03T14:29:43Z",
+        "period": "2021–2025 e 2026 parcial; dengue até SE42/2026, chikungunya até SE42/2026, zika até SE07/2024",
         "links": [
           {
             "label": "InfoDengue / Fiocruz-FGV, dados de notificação SINAN",
@@ -19356,22 +19356,22 @@
           "Unaí (MG); somente agregados municipais."
         ],
         "assumptions": [
-          "Campo casos = notificações observadas semanais, não casos confirmados nem estimativas. InfoDengue/Fiocruz-FGV harmoniza dados de notificação do SINAN. Não utilizados casos_est, p_inc100k, Rt nem notif_accum_year. Dengue e chikungunya chegam à SE38/2026; zika termina na SE07/2024 e não permite avaliar 2025/2026. Zeros explícitos da API preservados; semanas ausentes são null. Dados revisáveis com atraso de notificação; 2026 parcial."
+          "Campo casos = notificações observadas semanais, não casos confirmados nem estimativas. InfoDengue/Fiocruz-FGV harmoniza dados de notificação do SINAN. Não utilizados casos_est, p_inc100k, Rt nem notif_accum_year. Dengue até SE42/2026; chikungunya até SE42/2026; zika até SE07/2024, sem observações posteriores. Zeros explícitos da API preservados; semanas ausentes são null. Dados revisáveis com atraso de notificação; 2026 parcial."
         ],
         "evidenceFlow": [
           {
             "title": "Origem e recorte",
-            "detail": "Consulta municipal agregada; definições e unidades preservadas."
+            "detail": "Consulta agregada municipal; Unaí/MG, geocode 3170404; campo casos; janela 2021 SE01 até 2026 SE44."
           },
           {
             "title": "Provas arquivadas",
-            "detail": "SHA-256: b6a32551d6c44202def6b37d1e04650ebd7359d49d4ec0d17f424740cae5fad0, 6afe14b3ad0061cd37facf9f515c5ada183e92f3cc057f64192af51b2273707d, 45494d348c52f357ffe819b5f26e40398d5c14676bdcbf8f9f7cc854f11e5749, 6c8bf28e82e3c2819ff9d6f1cabcfa26e4778209b6a919a3404969a505facdc6, 1c6d6700087ddd75819e94eabc4e322d43bd70830110e48cd22109145673773a"
+            "detail": "SHA-256 das três respostas InfoDengue (dengue, chikungunya e zika): 69afc887c28d643162e108e6775b9ae7e9ffa6195bf73e9257515e93c76bb4f4, dbb3be29b4cafcb1c9d2d347b4652a8c882ca0519296b3b1a606a21425b7557e, 8dc55e53d07de6d0fb8d15ed4e67d90db2e1d29a573b23ddc4777fa3dc9b4e5c."
           }
         ],
         "metricDefinitions": [
           {
             "label": "Valor",
-            "definition": "Campo casos = notificações observadas semanais, não casos confirmados nem estimativas. InfoDengue/Fiocruz-FGV harmoniza dados de notificação do SINAN. Não utilizados casos_est, p_inc100k, Rt nem notif_accum_year. Dengue e chikungunya chegam à SE38/2026; zika termina na SE07/2024 e não permite avaliar 2025/2026. Zeros explícitos da API preservados; semanas ausentes são null. Dados revisáveis com atraso de notificação; 2026 parcial."
+            "definition": "Campo casos = notificações observadas semanais, não casos confirmados nem estimativas. InfoDengue/Fiocruz-FGV harmoniza dados de notificação do SINAN. Não utilizados casos_est, p_inc100k, Rt nem notif_accum_year. Dengue até SE42/2026; chikungunya até SE42/2026; zika até SE07/2024, sem observações posteriores. Zeros explícitos da API preservados; semanas ausentes são null. Dados revisáveis com atraso de notificação; 2026 parcial."
           },
           {
             "label": "Unidade",
@@ -19948,7 +19948,7 @@
           "valor": 6,
           "parcial": true,
           "status": "observado",
-          "obitos": 1
+          "obitos": 2
         },
         {
           "ano": 2026,
@@ -20105,42 +20105,42 @@
         {
           "ano": 2026,
           "semana": 38,
-          "valor": null,
+          "valor": 2,
           "parcial": true,
-          "status": "fora_janela_observada",
-          "obitos": null
+          "status": "observado",
+          "obitos": 0
         },
         {
           "ano": 2026,
           "semana": 39,
-          "valor": null,
+          "valor": 1,
           "parcial": true,
-          "status": "fora_janela_observada",
-          "obitos": null
+          "status": "observado",
+          "obitos": 0
         },
         {
           "ano": 2026,
           "semana": 40,
-          "valor": null,
+          "valor": 5,
           "parcial": true,
-          "status": "fora_janela_observada",
-          "obitos": null
+          "status": "observado",
+          "obitos": 1
         },
         {
           "ano": 2026,
           "semana": 41,
           "valor": null,
           "parcial": true,
-          "status": "fora_janela_observada",
+          "status": "sem_registro_na_fonte",
           "obitos": null
         },
         {
           "ano": 2026,
           "semana": 42,
-          "valor": null,
+          "valor": 3,
           "parcial": true,
-          "status": "fora_janela_observada",
-          "obitos": null
+          "status": "observado",
+          "obitos": 0
         },
         {
           "ano": 2026,
@@ -20225,8 +20225,8 @@
       ],
       "source": {
         "label": "Ministério da Saúde / SIVEP-Gripe",
-        "executedAt": "2026-09-30T23:46:36+00:00",
-        "period": "2025 e 2026 parcial; CSVs publicados em 28/09/2026",
+        "executedAt": "2026-11-03T14:31:39Z",
+        "period": "2025 e 2026 parcial até SE42; arquivos atualizados em 02/11/2026",
         "links": [
           {
             "label": "Ministério da Saúde / SIVEP-Gripe",
@@ -20234,19 +20234,19 @@
           }
         ],
         "filters": [
-          "Unaí (MG); somente agregados municipais."
+          "Unaí (MG); residentes: CO_MUN_RES=317040 (código IBGE 3170404); somente agregados municipais."
         ],
         "assumptions": [
-          "Dados sujeitos a revisão e atraso. Semana derivada de DT_SIN_PRI pelo calendário Sinan; SEM_PRI diverge em parte do extrato. EVOLUCAO=2 identifica óbitos por SRAG; desfechos ausentes são contados separadamente. Ausência de registro semanal é null, nunca zero. Não equivale a internações nem se emenda ao CGCOVID."
+          "Dados sujeitos a revisão e atraso. Semana derivada de DT_SIN_PRI pelo calendário epidemiológico conferido contra a API InfoDengue; SEM_PRI diverge em parte do extrato. EVOLUCAO=2 identifica óbitos por SRAG; desfechos ausentes são contados separadamente. Ausência de registro semanal é null, nunca zero. Não equivale a internações nem se emenda ao CGCOVID."
         ],
         "evidenceFlow": [
           {
             "title": "Origem e recorte",
-            "detail": "Consulta municipal agregada; definições e unidades preservadas."
+            "detail": "SIVEP-Gripe; arquivos anuais 2025 e 2026; residência CO_MUN_RES=317040; semana derivada da data de início dos sintomas (DT_SIN_PRI)."
           },
           {
             "title": "Provas arquivadas",
-            "detail": "SHA-256: ab94447f5fb390c5493d79c76841aee243e79b65c8c4a691308abb768f1c258c, 34b2fa1610669acee30b5441e67139cbd449eb2214f0c7f231b57a2e1a209571"
+            "detail": "SHA-256 dos CSVs oficiais INFLUD25 e INFLUD26: 37c71d864f0626b007d4d597b88662a598da63f1c4a51c7833e9f93236e1f8b6, 4f1df73b8dd8e084f725e336ebd3a390c6af14ec6c1cef4c9736ff850380533f."
           }
         ],
         "metricDefinitions": [
@@ -22431,7 +22431,7 @@
           "ano": 2026,
           "agravo": "dengue",
           "valor": null,
-          "soma_observada": 2006,
+          "soma_observada": 2141,
           "parcial": true
         },
         {
@@ -22473,7 +22473,7 @@
           "ano": 2026,
           "agravo": "chikungunya",
           "valor": null,
-          "soma_observada": 37,
+          "soma_observada": 40,
           "parcial": true
         },
         {
@@ -22521,8 +22521,8 @@
       ],
       "source": {
         "label": "InfoDengue / Fiocruz-FGV, dados de notificação SINAN",
-        "executedAt": "2026-09-30T23:52:00+00:00",
-        "period": "2021–2025; 2026 parcial",
+        "executedAt": "2026-11-03T14:29:43Z",
+        "period": "2021–2025 e 2026 parcial; dengue até SE42/2026, chikungunya até SE42/2026, zika até SE07/2024",
         "links": [
           {
             "label": "InfoDengue / Fiocruz-FGV, dados de notificação SINAN",
@@ -22533,22 +22533,22 @@
           "Unaí (MG); somente agregados municipais."
         ],
         "assumptions": [
-          "Campo casos = notificações observadas semanais, não casos confirmados nem estimativas. InfoDengue/Fiocruz-FGV harmoniza dados de notificação do SINAN. Não utilizados casos_est, p_inc100k, Rt nem notif_accum_year. Dengue e chikungunya chegam à SE38/2026; zika termina na SE07/2024 e não permite avaliar 2025/2026. Zeros explícitos da API preservados; semanas ausentes são null. Dados revisáveis com atraso de notificação; 2026 parcial. Total anual somente quando todas as semanas do ano fechado têm dado; soma parcial fica em casos_no_periodo_observado."
+          "Campo casos = notificações observadas semanais, não casos confirmados nem estimativas. InfoDengue/Fiocruz-FGV harmoniza dados de notificação do SINAN. Não utilizados casos_est, p_inc100k, Rt nem notif_accum_year. Dengue até SE42/2026; chikungunya até SE42/2026; zika até SE07/2024, sem observações posteriores. Zeros explícitos da API preservados; semanas ausentes são null. Dados revisáveis com atraso de notificação; 2026 parcial. Total anual somente quando todas as semanas do ano fechado têm dado; soma parcial fica em soma_observada."
         ],
         "evidenceFlow": [
           {
             "title": "Origem e recorte",
-            "detail": "Consulta municipal agregada; definições e unidades preservadas."
+            "detail": "Consulta agregada municipal; Unaí/MG, geocode 3170404; campo casos; janela 2021 SE01 até 2026 SE44."
           },
           {
             "title": "Provas arquivadas",
-            "detail": "SHA-256: b6a32551d6c44202def6b37d1e04650ebd7359d49d4ec0d17f424740cae5fad0, 6afe14b3ad0061cd37facf9f515c5ada183e92f3cc057f64192af51b2273707d, 45494d348c52f357ffe819b5f26e40398d5c14676bdcbf8f9f7cc854f11e5749, 6c8bf28e82e3c2819ff9d6f1cabcfa26e4778209b6a919a3404969a505facdc6, 1c6d6700087ddd75819e94eabc4e322d43bd70830110e48cd22109145673773a"
+            "detail": "SHA-256 das três respostas InfoDengue (dengue, chikungunya e zika): 69afc887c28d643162e108e6775b9ae7e9ffa6195bf73e9257515e93c76bb4f4, dbb3be29b4cafcb1c9d2d347b4652a8c882ca0519296b3b1a606a21425b7557e, 8dc55e53d07de6d0fb8d15ed4e67d90db2e1d29a573b23ddc4777fa3dc9b4e5c."
           }
         ],
         "metricDefinitions": [
           {
             "label": "Valor",
-            "definition": "Campo casos = notificações observadas semanais, não casos confirmados nem estimativas. InfoDengue/Fiocruz-FGV harmoniza dados de notificação do SINAN. Não utilizados casos_est, p_inc100k, Rt nem notif_accum_year. Dengue e chikungunya chegam à SE38/2026; zika termina na SE07/2024 e não permite avaliar 2025/2026. Zeros explícitos da API preservados; semanas ausentes são null. Dados revisáveis com atraso de notificação; 2026 parcial. Total anual somente quando todas as semanas do ano fechado têm dado; soma parcial fica em casos_no_periodo_observado."
+            "definition": "Campo casos = notificações observadas semanais, não casos confirmados nem estimativas. InfoDengue/Fiocruz-FGV harmoniza dados de notificação do SINAN. Não utilizados casos_est, p_inc100k, Rt nem notif_accum_year. Dengue até SE42/2026; chikungunya até SE42/2026; zika até SE07/2024, sem observações posteriores. Zeros explícitos da API preservados; semanas ausentes são null. Dados revisáveis com atraso de notificação; 2026 parcial. Total anual somente quando todas as semanas do ano fechado têm dado; soma parcial fica em soma_observada."
           },
           {
             "label": "Unidade",

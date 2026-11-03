@@ -11,7 +11,7 @@ async function loadSragHelpers() {
   return import('../src/utils/srag-series.js');
 }
 
-test('S-01 normaliza 2026 de SE01 a SE37 e mantém as 52 linhas de fonte', async () => {
+test('S-01 normaliza 2026 de SE01 a SE42 e mantém as 52 linhas de fonte', async () => {
   const { buildSragSeries, getSragYearOptions } = await loadSragHelpers();
   const data = JSON.parse(fs.readFileSync(path.join(projectRoot, 'public/data/dashboard-data.json'), 'utf8'));
   const rows = data.queries.srag_sivep.rows;
@@ -24,15 +24,15 @@ test('S-01 normaliza 2026 de SE01 a SE37 e mantém as 52 linhas de fonte', async
   const series = buildSragSeries(rows, 2026);
 
   assert.strictEqual(series.error, null);
-  assert.strictEqual(series.labels.length, 37);
+  assert.strictEqual(series.labels.length, 42);
   assert.strictEqual(series.labels[0], 'SE 01');
-  assert.strictEqual(series.labels.at(-1), 'SE 37');
+  assert.strictEqual(series.labels.at(-1), 'SE 42');
   assert.strictEqual(series.tableRows.length, 52);
-  assert.strictEqual(series.notificacoes.reduce((sum, value) => sum + (value ?? 0), 0), 124);
-  assert.strictEqual(series.obitos.reduce((sum, value) => sum + (value ?? 0), 0), 7);
+  assert.strictEqual(series.notificacoes.reduce((sum, value) => sum + (value ?? 0), 0), 135);
+  assert.strictEqual(series.obitos.reduce((sum, value) => sum + (value ?? 0), 0), 9);
   assert.deepStrictEqual(
     series.obitos.map((value, index) => [index + 1, value]).filter(([, value]) => value > 0),
-    [[10, 1], [18, 1], [20, 2], [22, 1], [24, 1], [33, 1]]
+    [[10, 1], [18, 2], [20, 2], [22, 1], [24, 1], [33, 1], [40, 1]]
   );
   assert.deepStrictEqual(rows, original, 'normalização não deve mutar a entrada');
 });

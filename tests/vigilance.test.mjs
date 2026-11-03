@@ -40,15 +40,15 @@ test('anos de agravo sem valores observados não aparecem como opções', async 
   assert.deepStrictEqual(zikaYears.map(item => item.parcial), [false, false, false, false]);
 });
 
-test('curva de dengue em 2026 termina na SE38 e mantém semanas sem valor na tabela', async () => {
+test('curva de dengue em 2026 termina na SE42 e mantém semanas sem valor na tabela', async () => {
   const { buildWeeklySeries } = await loadSeriesHelpers();
   const data = JSON.parse(fs.readFileSync(path.join(projectRoot, 'public/data/dashboard-data.json'), 'utf8'));
   const series = buildWeeklySeries(data.queries.arboviroses_semanal.rows, 'dengue', 2026);
 
-  assert.strictEqual(series.lastObservedWeek, 38);
-  assert.strictEqual(series.labels.length, 38);
+  assert.strictEqual(series.lastObservedWeek, 42);
+  assert.strictEqual(series.labels.length, 42);
   assert.strictEqual(series.tableRows.length, 52);
-  assert.strictEqual(series.tableRows.find(row => row.semana === 39).valor, null);
+  assert.strictEqual(series.tableRows.find(row => row.semana === 43).valor, null);
 });
 
 test('série de zika termina na última semana observada e não oferece anos sem valores', async () => {
@@ -60,6 +60,50 @@ test('série de zika termina na última semana observada e não oferece anos sem
   assert.strictEqual(series.labels.length, 7);
   assert.strictEqual(series.tableRows.length, 52);
   assert.strictEqual(series.tableRows.find(row => row.semana === 8).valor, null);
+});
+
+test('resumo anual usa o total observado e a última semana de cada agravo', async () => {
+  const { buildAnnualArbovirusSummary } = await loadSeriesHelpers();
+  assert.strictEqual(typeof buildAnnualArbovirusSummary, 'function');
+
+  const data = JSON.parse(fs.readFileSync(path.join(projectRoot, 'public/data/dashboard-data.json'), 'utf8'));
+  const annualRows = data.queries.arboviroses_anual.rows;
+  const weeklyRows = data.queries.arboviroses_semanal.rows;
+
+  assert.deepStrictEqual(
+    buildAnnualArbovirusSummary(annualRows, weeklyRows, 'dengue', 2026),
+    { partial: true, observedTotal: 2141, lastObservedWeek: 42 }
+  );
+  assert.deepStrictEqual(
+    buildAnnualArbovirusSummary(annualRows, weeklyRows, 'chikungunya', 2026),
+    { partial: true, observedTotal: 40, lastObservedWeek: 42 }
+  );
+  assert.deepStrictEqual(
+    buildAnnualArbovirusSummary(annualRows, weeklyRows, 'zika', 2026),
+    { partial: true, observedTotal: null, lastObservedWeek: null },
+    'ausência de observações de zika não deve ser apresentada como zero'
+  );
+  assert.deepStrictEqual(
+    buildAnnualArbovirusSummary(
+      [{ ano: 2026, agravo: 'dengue', valor: null, soma_observada: 0, parcial: true }],
+      [{ ano: 2026, semana: 1, agravo: 'dengue', valor: 0 }],
+      'dengue',
+      2026
+    ),
+    { partial: true, observedTotal: 0, lastObservedWeek: 1 },
+    'zero explícito deve ser mantido como valor observado'
+  );
+});
+
+test('gráfico anual de arboviroses recebe a série semanal para anotar o corte correto', () => {
+  const charts = fs.readFileSync(path.join(projectRoot, 'src/components/NativeCharts.jsx'), 'utf8');
+  const view = fs.readFileSync(path.join(projectRoot, 'src/views/VigilanciaView.jsx'), 'utf8');
+  const match = charts.match(/export function DengueChart[\s\S]*?(?=\nexport function |$)/);
+
+  assert.ok(match, 'DengueChart deve existir');
+  assert.match(match[0], /buildAnnualArbovirusSummary/);
+  assert.doesNotMatch(match[0], /SE38|2\.006|2,006/);
+  assert.match(view, /<DengueChart[^>]*weeklyRows=\{qArbovirosesSemanais\?\.rows \|\| \[\]\}/s);
 });
 
 test('nota semanal só aparece quando há ano e semana observados', async () => {
